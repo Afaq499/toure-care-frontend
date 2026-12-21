@@ -1,12 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { RootState } from '../store';
 import WalletCard from '../components/WalletCard';
 import { Link } from 'react-router-dom';
 import { UserCircle, MapPin, HelpCircle, Send } from 'lucide-react';
+import ChristmasModal from '../components/ChristmasModal';
 
 const Dashboard: React.FC = () => {
   const user = useSelector((state: RootState) => state.auth.user);
+  const [showModal, setShowModal] = useState(true);
+
 
   if (!user) {
     return null;
@@ -14,6 +17,7 @@ const Dashboard: React.FC = () => {
 
   return (
     <div className="p-4">
+      <ChristmasModal isOpen={showModal} onClose={() => setShowModal(false)} />
       <div className="flex justify-between items-center mb-4">
         <div className="flex items-center">
           <div className="w-14 h-14 bg-gray-300 rounded-full flex items-center justify-center">

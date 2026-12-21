@@ -1,0 +1,139 @@
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(5px);
+  overflow: hidden;
+}
+
+.modal {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 550px;
+  max-height: 95vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: modalAppear 0.35s ease-out;
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 95vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.5);
+}
+
+.closeButton {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.closeButton:hover {
+  background: #e53935;
+  transform: scale(1.1);
+}
+
+/* Snow container */
+.snowContainer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -30px;
+  color: #fff;
+  user-select: none;
+  pointer-events: none;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(30px, 50vh, 0) rotate(180deg);
+  }
+
+  100% {
+    transform: translate3d(-20px, 105vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .overlay {
+    padding: 12px;
+  }
+
+  .modal {
+    max-width: 100%;
+  }
+
+  .poster {
+    max-height: 90vh;
+    border-radius: 8px;
+  }
+
+  .closeButton {
+    width: 35px;
+    height: 35px;
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none;
+  }
+
+  .modal {
+    animation: none;
+  }
+}
