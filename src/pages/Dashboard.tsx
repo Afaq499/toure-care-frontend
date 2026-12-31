@@ -8,7 +8,7 @@ import ChristmasModal from '../components/ChristmasModal';
 
 const Dashboard: React.FC = () => {
   const user = useSelector((state: RootState) => state.auth.user);
-  const [showModal, setShowModal] = useState(true);
+  const [showModal, setShowModal] = useState(false);
 
 
   if (!user) {
